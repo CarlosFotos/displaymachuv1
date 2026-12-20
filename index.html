@@ -95,14 +95,10 @@
     .hud-pill.cyan { border-color: rgba(0,240,255,0.5); color: var(--blue); }
     .hud-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
 
-    /* Título de torneo (sólo en Jurados, Winner y Fondo) */
-    .tourney-section-head {
-      text-align: center; z-index: 12; margin-bottom: clamp(8px, 1.4vh, 18px);
-    }
+    .tourney-section-head { text-align: center; z-index: 12; margin-bottom: clamp(8px, 1.4vh, 18px); }
     .tourney-section-title {
       font-size: clamp(24px, 3vw, 48px); font-weight: 900; text-transform: uppercase;
-      letter-spacing: 0.08em; color: #fff;
-      text-shadow: 0 0 24px rgba(0,240,255,0.35);
+      letter-spacing: 0.08em; color: #fff; text-shadow: 0 0 24px rgba(0,240,255,0.35);
     }
     .tourney-section-date {
       display: inline-block; margin-top: 4px; padding: 4px 14px; border-radius: 999px;
@@ -127,21 +123,11 @@
       box-shadow: 0 0 42px rgba(245, 208, 32, 0.22);
       width: 100%;
     }
-    .timer-turn {
-      font-size: clamp(13px, 1.35vw, 22px); font-weight: 900;
-      color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase;
-    }
-    .timer-num {
-      font-size: clamp(82px, 11vw, 175px); font-weight: 900; line-height: 0.92;
-      font-variant-numeric: tabular-nums; margin: 8px 0;
-      text-shadow: 0 0 32px rgba(255,255,255,0.32);
-    }
+    .timer-turn { font-size: clamp(13px, 1.35vw, 22px); font-weight: 900; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; }
+    .timer-num { font-size: clamp(82px, 11vw, 175px); font-weight: 900; line-height: 0.92; font-variant-numeric: tabular-nums; margin: 8px 0; text-shadow: 0 0 32px rgba(255,255,255,0.32); }
     .timer-num.low { color: var(--red); text-shadow: 0 0 36px rgba(255,59,107,0.8); animation: pulseLow 0.55s infinite alternate; }
     @keyframes pulseLow { from { transform: scale(1); } to { transform: scale(1.06); } }
-    .timer-status {
-      font-size: clamp(12px, 1.15vw, 18px); font-weight: 800;
-      color: rgba(255,255,255,0.78); letter-spacing: 0.16em; text-transform: uppercase;
-    }
+    .timer-status { font-size: clamp(12px, 1.15vw, 18px); font-weight: 800; color: rgba(255,255,255,0.78); letter-spacing: 0.16em; text-transform: uppercase; }
 
     /* ================= ANIMACIÓN DE BAILE Y DESTELLO ESPEJO ================= */
     @keyframes danceWobble {
@@ -158,16 +144,10 @@
     }
 
     /* ================= VS 1v1 ================= */
-    .vs-1v1-wrap {
-      flex: 1; display: grid; grid-template-columns: 1fr minmax(210px, 22vw) 1fr;
-      align-items: stretch; gap: clamp(14px, 2vw, 30px);
-      min-height: 0;
-    }
+    .vs-1v1-wrap { flex: 1; display: grid; grid-template-columns: 1fr minmax(210px, 22vw) 1fr; align-items: stretch; gap: clamp(14px, 2vw, 30px); min-height: 0; }
     .fighter-card {
-      position: relative; height: 100%;
-      background: linear-gradient(160deg, rgba(16,24,46,0.92), rgba(8,12,24,0.95));
-      border-radius: 26px; overflow: hidden;
-      border: 3px solid var(--side-color, var(--blue));
+      position: relative; height: 100%; background: linear-gradient(160deg, rgba(16,24,46,0.92), rgba(8,12,24,0.95));
+      border-radius: 26px; overflow: hidden; border: 3px solid var(--side-color, var(--blue));
       box-shadow: 0 0 42px color-mix(in srgb, var(--side-color, var(--blue)) 26%, transparent);
       display: flex; align-items: center; justify-content: center;
     }
@@ -178,110 +158,47 @@
     .fighter-card::after {
       content: ''; position: absolute; top: -20%; left: -90%; width: 52%; height: 140%;
       background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.08) 35%, rgba(255,245,190,0.45) 50%, rgba(255,255,255,0.08) 65%, transparent 100%);
-      transform: skewX(-22deg); pointer-events: none; z-index: 6;
-      animation: mirrorShine 4.4s ease-in-out infinite;
+      transform: skewX(-22deg); pointer-events: none; z-index: 6; animation: mirrorShine 4.4s ease-in-out infinite;
     }
     .fighter-card.right::after { animation-delay: 2.2s; }
 
-    .fighter-full-photo {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at center, rgba(255,255,255,0.08), rgba(4,7,15,0.9));
-    }
+    .fighter-full-photo { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, rgba(255,255,255,0.08), rgba(4,7,15,0.9)); }
     .fighter-full-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-    .initials-avatar {
-      font-size: clamp(68px, 10vw, 150px); font-weight: 900;
-      color: var(--side-color); text-shadow: 0 0 30px var(--side-color); opacity: 0.85;
-    }
-    .fighter-overlay {
-      position: absolute; inset: 0; z-index: 4;
-      background: linear-gradient(180deg, rgba(4,7,15,0.4) 0%, transparent 32%, transparent 55%, rgba(3,5,12,0.92) 92%);
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: clamp(14px, 1.8vw, 26px);
-    }
-    .fighter-corner {
-      display: inline-block; align-self: flex-start;
-      padding: 5px 12px; border-radius: 999px;
-      background: rgba(5,8,17,0.75); border: 1px solid var(--side-color);
-      font-size: clamp(10px, 0.95vw, 14px); font-weight: 900; letter-spacing: 0.14em;
-      color: var(--side-color); text-transform: uppercase;
-    }
-    .fighter-name {
-      font-size: clamp(28px, 3.8vw, 64px); font-weight: 900; text-align: center;
-      text-transform: uppercase; line-height: 1.05; word-break: break-word;
-      text-shadow: 0 4px 22px rgba(0,0,0,0.95);
-    }
-    .vs-center {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: clamp(12px, 1.8vh, 22px);
-    }
+    .initials-avatar { font-size: clamp(68px, 10vw, 150px); font-weight: 900; color: var(--side-color); text-shadow: 0 0 30px var(--side-color); opacity: 0.85; }
+    .fighter-overlay { position: absolute; inset: 0; z-index: 4; background: linear-gradient(180deg, rgba(4,7,15,0.4) 0%, transparent 32%, transparent 55%, rgba(3,5,12,0.92) 92%); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(14px, 1.8vw, 26px); }
+    .fighter-corner { display: inline-block; align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: rgba(5,8,17,0.75); border: 1px solid var(--side-color); font-size: clamp(10px, 0.95vw, 14px); font-weight: 900; letter-spacing: 0.14em; color: var(--side-color); text-transform: uppercase; }
+    .fighter-name { font-size: clamp(28px, 3.8vw, 64px); font-weight: 900; text-align: center; text-transform: uppercase; line-height: 1.05; word-break: break-word; text-shadow: 0 4px 22px rgba(0,0,0,0.95); }
+    .vs-center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(12px, 1.8vh, 22px); }
 
     /* ================= VS MODO PAREJAS ================= */
     .parejas-arena { position: relative; flex: 1; width: 100%; min-height: 0; }
-    .parejas-center-timer {
-      position: absolute; left: 37.5%; top: 0%; width: 25%; height: 63%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: clamp(8px, 1.4vh, 18px); padding: 0 6px; z-index: 15;
-    }
-    .dock-pair-frame {
-      position: absolute; top: 66.5%; height: 33%; border-radius: 20px;
-      background: rgba(8, 12, 24, 0.72); border: 2px solid var(--dock-color);
-      box-shadow: 0 0 22px color-mix(in srgb, var(--dock-color) 14%, transparent);
-      z-index: 5; padding: 6px 12px;
-    }
+    .parejas-center-timer { position: absolute; left: 37.5%; top: 0%; width: 25%; height: 63%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.4vh, 18px); padding: 0 6px; z-index: 15; }
+    .dock-pair-frame { position: absolute; top: 66.5%; height: 33%; border-radius: 20px; background: rgba(8, 12, 24, 0.72); border: 2px solid var(--dock-color); box-shadow: 0 0 22px color-mix(in srgb, var(--dock-color) 14%, transparent); z-index: 5; padding: 6px 12px; }
     .dock-pair-frame.A { left: 0.5%; width: 48.2%; --dock-color: var(--blue); }
     .dock-pair-frame.B { left: 51.3%; width: 48.2%; --dock-color: var(--red); }
     .dock-pair-title { font-size: clamp(11px, 1.15vw, 17px); font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dock-color); }
 
     .pareja-dancer-card {
-      position: absolute; border-radius: 22px; overflow: hidden;
-      background: #0d1426; border: 2px solid rgba(255,255,255,0.22);
-      transition:
-        left 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        top 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        width 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        height 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
+      position: absolute; border-radius: 22px; overflow: hidden; background: #0d1426; border: 2px solid rgba(255,255,255,0.22);
+      transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1), top 0.7s cubic-bezier(0.22, 1, 0.36, 1), width 0.7s cubic-bezier(0.22, 1, 0.36, 1), height 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease;
       display: flex; align-items: center; justify-content: center;
     }
     .pareja-dancer-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: filter 0.5s ease; }
     .pareja-dancer-card .pdc-init { font-weight: 900; color: rgba(255,255,255,0.88); font-size: clamp(32px, 5vw, 90px); }
-    .pdc-overlay {
-      position: absolute; inset: 0; z-index: 4;
-      background: linear-gradient(180deg, rgba(4,7,15,0.42) 0%, transparent 32%, transparent 52%, rgba(3,5,12,0.88) 95%);
-      display: flex; flex-direction: column; justify-content: space-between; padding: clamp(8px, 1.2vw, 18px);
-    }
-    .pdc-tag {
-      align-self: flex-start; padding: 3px 10px; border-radius: 999px;
-      font-size: clamp(9px, 0.85vw, 13px); font-weight: 900; letter-spacing: 0.1em;
-      text-transform: uppercase; background: rgba(5,8,17,0.78); border: 1px solid rgba(255,255,255,0.28);
-    }
+    .pdc-overlay { position: absolute; inset: 0; z-index: 4; background: linear-gradient(180deg, rgba(4,7,15,0.42) 0%, transparent 32%, transparent 52%, rgba(3,5,12,0.88) 95%); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(8px, 1.2vw, 18px); }
+    .pdc-tag { align-self: flex-start; padding: 3px 10px; border-radius: 999px; font-size: clamp(9px, 0.85vw, 13px); font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(5,8,17,0.78); border: 1px solid rgba(255,255,255,0.28); }
     .pdc-tag.leader { color: var(--blue); border-color: rgba(0,240,255,0.6); }
     .pdc-tag.follower { color: var(--pink); border-color: rgba(255,79,163,0.6); }
-    .pdc-name {
-      font-weight: 900; text-transform: uppercase; text-align: center;
-      line-height: 1.05; text-shadow: 0 3px 16px rgba(0,0,0,0.95);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: font-size 0.55s ease;
-    }
+    .pdc-name { font-weight: 900; text-transform: uppercase; text-align: center; line-height: 1.05; text-shadow: 0 3px 16px rgba(0,0,0,0.95); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: font-size 0.55s ease; }
 
-    .pareja-dancer-card.pos-stage-leader {
-      left: 0.5%; top: 0%; width: 36%; height: 63%; z-index: 20; opacity: 1;
-      border: 3px solid var(--gold); box-shadow: 0 0 46px rgba(245, 208, 32, 0.38), 0 18px 40px rgba(0,0,0,0.7);
-    }
-    .pareja-dancer-card.pos-stage-follower {
-      left: 63.5%; top: 0%; width: 36%; height: 63%; z-index: 20; opacity: 1;
-      border: 3px solid var(--gold); box-shadow: 0 0 46px rgba(245, 208, 32, 0.38), 0 18px 40px rgba(0,0,0,0.7);
-    }
+    .pareja-dancer-card.pos-stage-leader { left: 0.5%; top: 0%; width: 36%; height: 63%; z-index: 20; opacity: 1; border: 3px solid var(--gold); box-shadow: 0 0 46px rgba(245, 208, 32, 0.38), 0 18px 40px rgba(0,0,0,0.7); }
+    .pareja-dancer-card.pos-stage-follower { left: 63.5%; top: 0%; width: 36%; height: 63%; z-index: 20; opacity: 1; border: 3px solid var(--gold); box-shadow: 0 0 46px rgba(245, 208, 32, 0.38), 0 18px 40px rgba(0,0,0,0.7); }
     .pareja-dancer-card.pos-stage-leader img,
     .pareja-dancer-card.pos-stage-follower img { filter: grayscale(0%) brightness(1.03) contrast(1.04); }
     .pareja-dancer-card.pos-stage-leader.is-dancing { animation: danceWobble 1.3s ease-in-out infinite; }
     .pareja-dancer-card.pos-stage-follower.is-dancing { animation: danceWobble 1.3s ease-in-out infinite; animation-delay: -0.35s; }
     .pareja-dancer-card.pos-stage-leader::after,
-    .pareja-dancer-card.pos-stage-follower::after {
-      content: ''; position: absolute; top: -20%; left: -90%; width: 52%; height: 140%;
-      background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.08) 35%, rgba(255,245,190,0.46) 50%, rgba(255,255,255,0.08) 65%, transparent 100%);
-      transform: skewX(-22deg); pointer-events: none; z-index: 6; animation: mirrorShine 4.2s ease-in-out infinite;
-    }
+    .pareja-dancer-card.pos-stage-follower::after { content: ''; position: absolute; top: -20%; left: -90%; width: 52%; height: 140%; background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.08) 35%, rgba(255,245,190,0.46) 50%, rgba(255,255,255,0.08) 65%, transparent 100%); transform: skewX(-22deg); pointer-events: none; z-index: 6; animation: mirrorShine 4.2s ease-in-out infinite; }
     .pareja-dancer-card.pos-stage-follower::after { animation-delay: 2.1s; }
     .pareja-dancer-card.pos-stage-leader .pdc-name,
     .pareja-dancer-card.pos-stage-follower .pdc-name { font-size: clamp(28px, 3.6vw, 60px); }
@@ -301,9 +218,7 @@
     .pareja-dancer-card.pos-dock-AL .pdc-overlay,
     .pareja-dancer-card.pos-dock-AF .pdc-overlay,
     .pareja-dancer-card.pos-dock-BL .pdc-overlay,
-    .pareja-dancer-card.pos-dock-BF .pdc-overlay {
-      background: linear-gradient(180deg, rgba(4,7,15,0.28) 0%, transparent 32%, transparent 56%, rgba(3,5,12,0.85) 95%);
-    }
+    .pareja-dancer-card.pos-dock-BF .pdc-overlay { background: linear-gradient(180deg, rgba(4,7,15,0.28) 0%, transparent 32%, transparent 56%, rgba(3,5,12,0.85) 95%); }
     .pareja-dancer-card.pos-dock-AL .pdc-tag,
     .pareja-dancer-card.pos-dock-AF .pdc-tag,
     .pareja-dancer-card.pos-dock-BL .pdc-tag,
@@ -320,39 +235,14 @@
     /* ================= SORTEO ================= */
     #scene-raffle { padding: 0; }
     #raffle-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 11; }
-    .raffle-hud {
-      position: relative; z-index: 15; pointer-events: none;
-      display: flex; flex-direction: column; align-items: center;
-      padding-top: clamp(18px, 3vh, 36px); gap: 8px;
-    }
-    .raffle-title {
-      font-size: clamp(24px, 3.4vw, 52px); font-weight: 900; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--gold);
-      text-shadow: 0 4px 26px rgba(0,0,0,0.9), 0 0 24px rgba(245,208,32,0.45);
-    }
-    .raffle-countdown {
-      width: clamp(68px, 7vw, 108px); height: clamp(68px, 7vw, 108px);
-      border-radius: 50%; border: 3px solid var(--blue);
-      display: flex; align-items: center; justify-content: center;
-      font-size: clamp(30px, 3.6vw, 54px); font-weight: 900;
-      box-shadow: 0 0 32px rgba(0,240,255,0.45);
-      background: rgba(5, 8, 17, 0.72); backdrop-filter: blur(6px);
-    }
+    .raffle-hud { position: relative; z-index: 15; pointer-events: none; display: flex; flex-direction: column; align-items: center; padding-top: clamp(18px, 3vh, 36px); gap: 8px; }
+    .raffle-title { font-size: clamp(24px, 3.4vw, 52px); font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); text-shadow: 0 4px 26px rgba(0,0,0,0.9), 0 0 24px rgba(245,208,32,0.45); }
+    .raffle-countdown { width: clamp(68px, 7vw, 108px); height: clamp(68px, 7vw, 108px); border-radius: 50%; border: 3px solid var(--blue); display: flex; align-items: center; justify-content: center; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; box-shadow: 0 0 32px rgba(0,240,255,0.45); background: rgba(5, 8, 17, 0.72); backdrop-filter: blur(6px); }
 
     /* ================= BRACKET / LLAVES ================= */
-    .bracket-title {
-      font-size: clamp(26px, 3.4vw, 54px); font-weight: 900; text-transform: uppercase;
-      color: var(--gold); letter-spacing: 0.08em; text-align: center;
-      text-shadow: 0 0 28px rgba(245,208,32,0.35);
-      margin-bottom: 8px; flex-shrink: 0; line-height: 1.05;
-    }
+    .bracket-title { font-size: clamp(26px, 3.4vw, 54px); font-weight: 900; text-transform: uppercase; color: var(--gold); letter-spacing: 0.08em; text-align: center; text-shadow: 0 0 28px rgba(245,208,32,0.35); margin-bottom: 8px; flex-shrink: 0; line-height: 1.05; }
     .bracket-board { flex: 1; display: flex; gap: clamp(10px, 1.4vw, 22px); align-items: stretch; overflow: hidden; min-height: 0; width: 100%; }
-    .b-round-col {
-      flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px;
-      background: rgba(10, 15, 30, 0.74); border-radius: 20px;
-      border: 1px solid color-mix(in srgb, var(--rc, var(--gold)) 45%, transparent);
-      padding: clamp(8px, 1vw, 16px); overflow: hidden; min-height: 0;
-    }
+    .b-round-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; background: rgba(10, 15, 30, 0.74); border-radius: 20px; border: 1px solid color-mix(in srgb, var(--rc, var(--gold)) 45%, transparent); padding: clamp(8px, 1vw, 16px); overflow: hidden; min-height: 0; }
     .b-round-head { font-size: clamp(15px, 1.5vw, 24px); font-weight: 900; text-transform: uppercase; color: var(--rc, var(--gold)); text-align: center; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; }
     .b-matches-wrap { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--sub-cols, 1), minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
     .b-match { background: rgba(6, 9, 18, 0.92); border-radius: 16px; border: 1px solid rgba(255,255,255,0.14); padding: clamp(6px, 0.8vw, 12px); display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-height: 0; overflow: hidden; }
@@ -404,12 +294,7 @@
     /* ================= FX OVERLAYS ================= */
     #fx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
     .fx-flash { position: absolute; inset: 0; background: radial-gradient(circle, #fff 0%, var(--gold) 50%, transparent 90%); animation: fxFlash 0.55s ease-out forwards; }
-    .fx-electric-light {
-      position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.95) 0%, rgba(0,240,255,0.72) 38%, rgba(0,119,255,0.35) 75%, transparent 100%);
-      box-shadow: inset 0 0 120px rgba(0,240,255,0.95);
-      animation: fxElectricPulse 0.65s ease-out forwards;
-    }
+    .fx-electric-light { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.95) 0%, rgba(0,240,255,0.72) 38%, rgba(0,119,255,0.35) 75%, transparent 100%); box-shadow: inset 0 0 120px rgba(0,240,255,0.95); animation: fxElectricPulse 0.65s ease-out forwards; }
     @keyframes fxElectricPulse { 0% { opacity: 0.95; } 22% { opacity: 0.25; } 42% { opacity: 0.85; } 100% { opacity: 0; } }
     @keyframes fxFlash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
     .fx-impact-ring { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 8px solid var(--ok); box-shadow: 0 0 50px var(--ok); animation: fxRing 0.7s ease-out forwards; }
@@ -460,7 +345,7 @@
     <img id="logo-watermark" alt="" />
     <canvas id="bg-particles-canvas"></canvas>
 
-    <!-- ESCENA VS (SIN TÍTULO DE TORNEO) -->
+    <!-- ESCENA VS -->
     <div id="scene-vs" class="scene">
       <div class="hud-top">
         <div class="hud-pill cyan"><span class="hud-dot"></span> <span id="vs-mode-pill">MODO 1 VS 1</span></div>
@@ -477,13 +362,13 @@
       </div>
     </div>
 
-    <!-- ESCENA LLAVES (SIN TÍTULO DE TORNEO) -->
+    <!-- ESCENA LLAVES -->
     <div id="scene-bracket" class="scene">
       <div class="bracket-title" id="bracket-main-title">RONDA 1</div>
       <div class="bracket-board" id="bracket-board"></div>
     </div>
 
-    <!-- ESCENA JURADOS (CON TÍTULO Y FECHA DEL TORNEO) -->
+    <!-- ESCENA JURADOS -->
     <div id="scene-judges" class="scene">
       <div class="hud-top">
         <div class="hud-pill gold">⭐ PANEL DE JURADOS</div>
@@ -495,7 +380,7 @@
       <div class="judges-grid" id="judges-grid"></div>
     </div>
 
-    <!-- ESCENA WINNER (CON TÍTULO Y FECHA DEL TORNEO) -->
+    <!-- ESCENA WINNER -->
     <div id="scene-winner" class="scene">
       <div class="hud-top">
         <div class="hud-pill gold">🏆 CAMPEONES OFICIALES</div>
@@ -508,7 +393,7 @@
       <div class="winner-stage" id="winner-stage"></div>
     </div>
 
-    <!-- ESCENA FONDO (CON TÍTULO Y FECHA DEL TORNEO) -->
+    <!-- ESCENA FONDO -->
     <div id="scene-backdrop" class="scene" style="padding:0;">
       <img id="backdrop-img" alt="" style="display:none;" />
       <div class="backdrop-tourney-bar" id="backdrop-tourney-bar" style="display:none;">
@@ -554,6 +439,31 @@
     let lastFxId = 0;
     let lastUpdatedAt = 0;
     let sseSource = null;
+
+    // Sincronización de reloj contra servidor Firebase (elimina desfases entre celular y laptop)
+    let serverOffset = 0;
+    const serverNow = () => Date.now() + serverOffset;
+
+    async function syncServerClock() {
+      const fb = getFbUrl();
+      if (!fb) return;
+      try {
+        const t0 = Date.now();
+        const res = await fetch(`${fb}/rooms/_clock.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ '.sv': 'timestamp' })
+        });
+        const t1 = Date.now();
+        if (!res.ok) return;
+        const srv = await res.json();
+        if (typeof srv === 'number' && srv > 1e12) {
+          const rtt = t1 - t0;
+          serverOffset = Math.round(srv - (t0 + rtt / 2));
+          updateDynamicClocks();
+        }
+      } catch (e) {}
+    }
 
     let mountedParejasKey = '';
 
@@ -904,14 +814,14 @@
       }
     }
 
-    /* ==================== RELOJ + POSICIÓN Y BAILE DINÁMICO ==================== */
+    /* ==================== RELOJ (SINCRONIZADO CON SERVIDOR) ==================== */
     function computeTimerState(t) {
       const dur = t.duration || 60;
       const turns = t.totalTurns || 4;
       let turn = t.turn || 1;
       let sec = t.remaining ?? dur;
       if (t.running && t.endAt) {
-        let diff = Math.ceil((t.endAt - Date.now()) / 1000);
+        let diff = Math.ceil((t.endAt - serverNow()) / 1000);
         while (diff <= 0 && turn < turns) { turn++; diff += dur; }
         sec = Math.max(0, diff);
       }
@@ -989,11 +899,11 @@
 
       if (state.scene === 'raffle' && state.raffle?.endsAt) {
         const rEl = document.getElementById('raffle-sec');
-        if (rEl) rEl.textContent = Math.max(0, Math.ceil((state.raffle.endsAt - Date.now()) / 1000));
+        if (rEl) rEl.textContent = Math.max(0, Math.ceil((state.raffle.endsAt - serverNow()) / 1000));
       }
     }
 
-    /* ==================== SORTEO CON SPRITES PRE-HORNEADOS (60 FPS REALES) ==================== */
+    /* ==================== SORTEO CON SPRITES PRE-HORNEADOS ==================== */
     let raffleAnimId = null;
     let raffleItems = [];
     let raffleSparks = [];
@@ -1688,6 +1598,8 @@
     }
     loadAllPhotosFromDB();
     renderDisplay();
+    syncServerClock();
+    setInterval(syncServerClock, 45000);
     fetchFirebaseOnce();
     startFirebaseStream();
     requestAnimationFrame(stepBgParticles);
