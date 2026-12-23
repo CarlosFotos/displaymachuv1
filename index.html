@@ -126,18 +126,18 @@
     .bracket-title { font-size:clamp(26px,3.4vw,54px); font-weight:900; text-transform:uppercase; color:var(--gold); letter-spacing:.08em; text-align:center; text-shadow:0 0 28px rgba(245,208,32,0.35); margin-bottom:8px; flex-shrink:0; line-height:1.05; }
     .bracket-board { flex:1; display:flex; gap:clamp(10px,1.4vw,22px); align-items:stretch; overflow:hidden; min-height:0; width:100%; }
     .b-round-col { flex:1; min-width:0; display:flex; flex-direction:column; gap:8px; background:rgba(10,15,30,0.74); border-radius:20px; border:1px solid color-mix(in srgb,var(--rc,var(--gold)) 45%,transparent); padding:clamp(8px,1vw,16px); overflow:hidden; min-height:0; }
-    .b-round-head { font-size:clamp(15px,1.5vw,24px); font-weight:900; text-transform:uppercase; color:var(--rc,var(--gold)); text-align:center; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,0.1); flex-shrink:0; }
-    .b-matches-wrap { flex:1; min-height:0; display:grid; grid-template-columns:repeat(var(--sub-cols,1),minmax(0,1fr)); grid-auto-rows:1fr; gap:10px; }
-    .b-match { background:rgba(6,9,18,0.92); border-radius:16px; border:1px solid rgba(255,255,255,0.14); padding:clamp(6px,0.8vw,12px); display:flex; flex-direction:column; justify-content:space-between; gap:6px; min-height:0; overflow:hidden; }
+    .b-round-head { font-size:var(--b-head-size,clamp(15px,1.5vw,24px)); font-weight:900; text-transform:uppercase; color:var(--rc,var(--gold)); text-align:center; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,0.1); flex-shrink:0; }
+    .b-matches-wrap { flex:1; min-height:0; display:grid; grid-template-columns:repeat(var(--sub-cols,1),minmax(0,1fr)); grid-auto-rows:1fr; gap:var(--b-gap,10px); }
+    .b-match { background:rgba(6,9,18,0.92); border-radius:16px; border:1px solid rgba(255,255,255,0.14); padding:var(--b-card-pad,clamp(6px,0.8vw,12px)); display:flex; flex-direction:column; justify-content:space-between; gap:var(--b-inner-gap,6px); min-height:0; overflow:hidden; }
     .b-match-lbl { font-size:var(--b-lbl-size,11px); font-weight:800; color:rgba(255,255,255,0.52); flex-shrink:0; line-height:1; }
-    .b-slot { flex:1; min-height:0; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 10px; border-radius:12px; background:rgba(255,255,255,0.04); font-size:var(--b-font-size,22px); font-weight:800; }
+    .b-slot { flex:1; min-height:0; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:var(--b-slot-pad-y,4px) var(--b-slot-pad-x,10px); border-radius:12px; background:rgba(255,255,255,0.04); font-size:var(--b-font-size,22px); font-weight:800; }
     .b-slot.win { background:rgba(0,230,118,0.18); border:1px solid var(--ok); color:var(--ok); }
     .b-slot.lose { opacity:.4; }
-    .b-person-left { display:flex; align-items:center; gap:10px; min-width:0; flex:1; }
+    .b-person-left { display:flex; align-items:center; gap:var(--b-person-gap,10px); min-width:0; flex:1; }
     .b-person-left span.b-name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .b-avatar { width:var(--b-av-size,52px); height:var(--b-av-size,52px); border-radius:10px; overflow:hidden; flex-shrink:0; border:2px solid rgba(255,255,255,0.24); background:#131c33; display:flex; align-items:center; justify-content:center; font-size:calc(var(--b-av-size,52px) * .36); font-weight:900; }
     .b-avatar img { width:100%; height:100%; object-fit:cover; object-position:center 20%; }
-    .salsa-b-couple { flex:1; min-height:0; padding:4px 8px; border-radius:12px; background:rgba(255,255,255,0.04); display:flex; flex-direction:column; justify-content:space-evenly; gap:4px; }
+    .salsa-b-couple { flex:1; min-height:0; padding:var(--b-slot-pad-y,4px) var(--b-slot-pad-x,8px); border-radius:12px; background:rgba(255,255,255,0.04); display:flex; flex-direction:column; justify-content:space-evenly; gap:4px; }
     .salsa-b-couple.A { border-left:3px solid var(--blue); }
     .salsa-b-couple.B { border-left:3px solid var(--red); }
     .salsa-b-line { flex:1; min-height:0; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:var(--b-font-size,18px); font-weight:800; }
@@ -146,6 +146,13 @@
     .salsa-b-tag { font-size:.68em; padding:2px 6px; border-radius:6px; font-weight:900; flex-shrink:0; }
     .tag-l { background:rgba(0,240,255,0.16); color:var(--blue); }
     .tag-f { background:rgba(255,79,163,0.16); color:var(--pink); }
+    .bracket-board.b-mode-name .b-avatar { display:none; }
+    .bracket-board.b-mode-photo .b-name { display:none; }
+    .bracket-board.b-mode-photo .b-person-left { flex:0 1 auto; justify-content:center; gap:5px; }
+    .bracket-board.b-mode-photo .b-slot { justify-content:center; gap:8px; }
+    .bracket-board.b-mode-photo .salsa-b-couple { flex-direction:row; align-items:center; justify-content:space-evenly; gap:6px; }
+    .bracket-board.b-mode-photo .salsa-b-line { flex:0 1 auto; justify-content:center; gap:4px; }
+    .bracket-board.b-mode-photo .salsa-b-tag { font-size:calc(var(--b-av-size,52px) * .22); padding:2px 5px; }
 
     .next-board { flex:1; display:grid; grid-template-columns:0.9fr 1.25fr 0.9fr; gap:clamp(12px,1.8vw,26px); align-items:stretch; min-height:0; }
     .next-col { background:rgba(10,15,30,0.84); border-radius:22px; border:2px solid rgba(255,255,255,0.15); padding:clamp(12px,1.6vw,22px); display:flex; flex-direction:column; justify-content:space-between; gap:10px; min-height:0; }
@@ -419,6 +426,7 @@
         repechaje:{ count:3, dancers:['','',''], timer:{ duration:60, remaining:60, turn:1, totalTurns:2, running:false, endAt:null } },
         raffle:{ running:false, endsAt:null }, winner:{ name:'—' }, winnerTitle:'CAMPEÓN GANADOR ABSOLUTO',
         bgOpacity:.3, backdropOpacity:.92, logoOpacity:.14, screen:{ exactMode:false, w:1280, h:720 }, fx:{ id:0, type:'' },
+        bracketView:{ scale:1, mode:'both' },
         salsa:{
           crossRule:'L1F2', leaders:[{name:'Líder 1'},{name:'Líder 2'}], followers:[{name:'Follower 1'},{name:'Follower 2'}], rounds:[],
           activeMatch:{ coupleA:{leader:'Líder 1',follower:'Follower 1'}, coupleB:{leader:'Líder 2',follower:'Follower 2'} },
@@ -481,6 +489,10 @@
         winner: { ...base.winner, ...(incoming.winner || {}) },
         screen: { ...base.screen, ...(incoming.screen || {}) },
         fx: { ...base.fx, ...(incoming.fx || {}) },
+        bracketView: {
+          scale: Math.round(Math.min(1.6, Math.max(0.5, Number(incoming.bracketView?.scale) || 1)) * 100) / 100,
+          mode: ['photo','name','both'].includes(incoming.bracketView?.mode) ? incoming.bracketView.mode : 'both'
+        },
         salsa: {
           ...base.salsa, ...incSalsa,
           crossRule: incSalsa.crossRule === 'L2F1' ? 'L2F1' : 'L1F2',
@@ -690,22 +702,42 @@
       if (state?.scene !== 'bracket') return;
       const board = document.getElementById('bracket-board'); if (!board) return;
       const isParejas = state.mode === 'salsa', cols = Array.from(board.querySelectorAll('.b-round-col'));
+      const bv = state.bracketView || { scale:1, mode:'both' };
+      const bvScale = Math.min(1.6, Math.max(0.5, Number(bv.scale) || 1));
+      const bvMode = ['photo','name','both'].includes(bv.mode) ? bv.mode : 'both';
+      board.classList.remove('b-mode-both', 'b-mode-photo', 'b-mode-name');
+      board.classList.add('b-mode-' + bvMode);
       if (!cols.length) return;
       cols.forEach(col => {
         const wrap = col.querySelector('.b-matches-wrap'); if (!wrap) return;
         const mCount = wrap.children.length || 1, subCols = isParejas ? (mCount >= 3 ? 2 : 1) : (mCount >= 4 ? 2 : 1);
+        const gap = Math.round(Math.max(4, Math.min(16, 10 * bvScale)));
         wrap.style.setProperty('--sub-cols', String(subCols));
-        const W = wrap.clientWidth || 320, H = wrap.clientHeight || 500, rows = Math.ceil(mCount / subCols), gap = 10;
-        const cardH = Math.max(84, (H - (rows - 1) * gap) / rows), cardW = Math.max(150, (W - (subCols - 1) * gap) / subCols);
+        wrap.style.setProperty('--b-gap', gap + 'px');
+        const W = wrap.clientWidth || 320, H = wrap.clientHeight || 500, rows = Math.ceil(mCount / subCols);
+        const cardH = Math.max(48, (H - (rows - 1) * gap) / rows), cardW = Math.max(100, (W - (subCols - 1) * gap) / subCols);
+        const headBase = Math.max(13, Math.min(24, (W / 320) * 18));
+        col.style.setProperty('--b-head-size', Math.round(Math.max(10, Math.min(34, headBase * bvScale))) + 'px');
+        col.style.setProperty('--b-card-pad', Math.round(Math.max(3, Math.min(16, 8 * bvScale))) + 'px');
+        col.style.setProperty('--b-inner-gap', Math.round(Math.max(2, Math.min(10, 6 * bvScale))) + 'px');
+        col.style.setProperty('--b-slot-pad-y', Math.round(Math.max(2, Math.min(10, 4 * bvScale))) + 'px');
+        col.style.setProperty('--b-slot-pad-x', Math.round(Math.max(4, Math.min(14, 9 * bvScale))) + 'px');
+        col.style.setProperty('--b-person-gap', Math.round(Math.max(4, Math.min(14, 9 * bvScale))) + 'px');
         if (isParejas) {
-          const lineH = Math.max(24, (cardH - 36) / 4);
-          col.style.setProperty('--b-av-size', Math.round(Math.max(26, Math.min(lineH*.88, cardW*.24, 120))) + 'px');
-          col.style.setProperty('--b-font-size', Math.round(Math.max(14, Math.min(lineH*.48, cardW*.095, 38))) + 'px');
-          col.style.setProperty('--b-lbl-size', Math.round(Math.max(10, Math.min(lineH*.24, 14))) + 'px');
+          const lineH = bvMode === 'photo' ? Math.max(24, (cardH - 28) / 2) : Math.max(18, (cardH - 36) / 4);
+          const baseAv = bvMode === 'photo' ? Math.min(lineH * .82, cardW * .34, 150) : Math.min(lineH * .88, cardW * .24, 120);
+          const baseFont = bvMode === 'name' ? Math.min(lineH * .56, cardW * .12, 42) : Math.min(lineH * .48, cardW * .095, 38);
+          const baseLbl = Math.max(9, Math.min(lineH * .24, 14));
+          col.style.setProperty('--b-av-size', Math.round(Math.max(18, Math.min(190, baseAv * bvScale))) + 'px');
+          col.style.setProperty('--b-font-size', Math.round(Math.max(9, Math.min(60, baseFont * bvScale))) + 'px');
+          col.style.setProperty('--b-lbl-size', Math.round(Math.max(8, Math.min(20, baseLbl * bvScale))) + 'px');
         } else {
-          const lineH = Math.max(36, (cardH - 22) / 2);
-          col.style.setProperty('--b-av-size', Math.round(Math.max(36, Math.min(lineH*.88, cardW*.28, 145))) + 'px');
-          col.style.setProperty('--b-font-size', Math.round(Math.max(18, Math.min(lineH*.56, cardW*.13, 52))) + 'px');
+          const lineH = Math.max(22, (cardH - 22) / 2);
+          const baseAv = bvMode === 'photo' ? Math.min(lineH * .9, cardW * .56, 175) : Math.min(lineH * .88, cardW * .28, 145);
+          const baseFont = bvMode === 'name' ? Math.min(lineH * .6, cardW * .16, 56) : Math.min(lineH * .56, cardW * .13, 52);
+          col.style.setProperty('--b-av-size', Math.round(Math.max(20, Math.min(210, baseAv * bvScale))) + 'px');
+          col.style.setProperty('--b-font-size', Math.round(Math.max(10, Math.min(72, baseFont * bvScale))) + 'px');
+          col.style.setProperty('--b-lbl-size', Math.round(Math.max(8, Math.min(20, 11 * bvScale))) + 'px');
         }
       });
     }
